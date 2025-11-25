@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste JWT</title>
+
+    <style>
+        #form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 40px 
+            0px;
+
+        }
+        input {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f0f0f0;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <form id="form">
+        <input type="text" name="id" value="1" id="username" placeholder="Username">
+        <input type="text" name="name" value="GABRIEL SOUZA" id="password" placeholder="Password">
+        <button type="submit">Login</button>
+        <button type="button" id="verify">Verificar Auth</button>
+    </form>
+    <script>
+        const form = document.getElementById('form');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                const formData = new FormData(form);
+                const response = await fetch('http://localhost:5000/login.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                
+                sessionStorage.setItem('token', data.acessToken);
+            } catch (erro) {
+                console.error(erro)
+            }
+           
+        })
+
+        const verify = document.getElementById('verify');
+        verify.addEventListener('click', async (e) => {
+            e.preventDefault();
+            // console.log('token, ' + sessionStorage.getItem('token'))
+            try {
+                const authSession = sessionStorage.getItem('token');
+                if (!authSession) {
+                    alert('Faça login novamente, token não encontrado!');
+                    return;
+                }
+                const response = await fetch('http://localhost:5000/auth.php', {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${authSession}`
+                    }
+                });
+
+                const data = await response.json();
+                if (data.message == 'Expired token') {
+                    sessionStorage.removeItem('token');
+                    alert('Token expirado, faça login novamente');
+                }
+            } catch (erro) {
+                console.error(erro)
+            }
+        })
+    </script>
+</body>
+</html>

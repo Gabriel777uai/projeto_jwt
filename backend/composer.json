@@ -1,0 +1,19 @@
+{
+    "name": "suporte/backend",
+    "autoload": {
+        "psr-4": {
+            "app\\": "app"
+        }
+    },
+    "authors": [
+        {
+            "name": "Gabriel",
+            "email": "gsb4665004@gmail.com"
+        }
+    ],
+    "require": {
+        "aura/autoload": "^2.0",
+        "firebase/php-jwt": "^6.11",
+        "vlucas/phpdotenv": "^5.6"
+    }
+}
